@@ -29,9 +29,13 @@ app.get("/recipes", async (req, res) => {
 
 app.get("/recipes/:id", async (req, res) => {
   const { id } = req.params;
+  const recipeId = Number(id);
+  if (!Number.isInteger(recipeId) || recipeId <= 0) {
+    return res.status(400).json({ error: "ID must be a positive integer" });
+  }
   try {
     const result = await pool.query(
-      "SELECT recipes.id, recipes.name, recipes.ingredients, recipes.instructions, users.name AS author, category.name AS category FROM mcc_recipes AS recipes JOIN mcc_users AS users ON recipes.author_id = users.id JOIN mcc_categories AS category ON recipes.category_id = category.id WHERE recipes.id = $1", [id]
+      "SELECT recipes.id, recipes.name, recipes.ingredients, recipes.instructions, users.name AS author, category.name AS category FROM mcc_recipes AS recipes JOIN mcc_users AS users ON recipes.author_id = users.id JOIN mcc_categories AS category ON recipes.category_id = category.id WHERE recipes.id = $1", [recipeId]
     );
     if (result.rows.length === 0) {
       return res.status(404).json({ error: "Recipe not found!" });
@@ -69,12 +73,18 @@ app.get("/categories", async (req, res) => {
 
 app.post("/users", async (req, res) => {
   const { name, email } = req.body;
+  if (!name || !email) {
+    return res.status(400).json({ error: "All fields are required" });
+  }
   try {
     const result = await pool.query(
       "INSERT INTO mcc_users (name, email) VALUES ($1, $2) RETURNING *", [name, email]
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
+    if (err.code === "23505") {
+      return res.status(409).json({ error: "Email already exists" });
+    }
     console.error(err);
     res.status(500).json({ error: "Something went wrong" });
   }
@@ -82,7 +92,9 @@ app.post("/users", async (req, res) => {
 
 app.post("/recipes", async (req, res) => {
   const { name, ingredients, author_id, category_id, instructions } = req.body;
-
+  if (!name || !ingredients || !author_id || !category_id || !instructions) {
+    return res.status(400).json({ error: "All recipe fields are required" });
+  }
   try {
     const result = await pool.query(
       "INSERT INTO mcc_recipes (name, ingredients, author_id, category_id, instructions) VALUES ($1, $2, $3, $4, $5) RETURNING *",
@@ -90,7 +102,9 @@ app.post("/recipes", async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-
+    if (err.code === "23503") {
+      return res.status(400).json({ error: "author_id or category_id must reference existing records" });
+    }
     console.error(err);
     res.status(500).json({ error: "Something went wrong" });
   }
