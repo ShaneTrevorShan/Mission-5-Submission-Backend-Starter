@@ -50,6 +50,19 @@ app.get("/users", async (req, res) => {
     );
     res.json(result.rows);
   } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+app.get("/categories", async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT id, name from mcc_categories"
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
     res.status(500).json({ error: "Something went wrong" });
   }
 });
