@@ -18,9 +18,25 @@ app.get("/", (req, res) => {
 app.get("/recipes", async (req, res) => {
   try {
     const result = await pool.query(
-      " SELECT recipes.id, recipes.name, recipes.ingredients, recipes.instructions, users.name AS author, category.name AS category FROM mcc_recipes AS recipes JOIN mcc_users AS users ON recipes.author_id = users.id JOIN mcc_categories AS category ON recipes.category_id = category.id"
+      "SELECT recipes.id, recipes.name, recipes.ingredients, recipes.instructions, users.name AS author, category.name AS category FROM mcc_recipes AS recipes JOIN mcc_users AS users ON recipes.author_id = users.id JOIN mcc_categories AS category ON recipes.category_id = category.id"
     );
     res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+app.get("/recipes/:id", async (req, res) => {
+  const { id } = req.params;
+  try {
+    const result = await pool.query(
+      "SELECT recipes.id, recipes.name, recipes.ingredients, recipes.instructions, users.name AS author, category.name AS category FROM mcc_recipes AS recipes JOIN mcc_users AS users ON recipes.author_id = users.id JOIN mcc_categories AS category ON recipes.category_id = category.id WHERE recipes.id = $1", [id]
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: "Recipe not found!" });
+    }
+    res.json(result.rows[0]);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Something went wrong" });
