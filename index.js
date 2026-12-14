@@ -67,7 +67,34 @@ app.get("/categories", async (req, res) => {
   }
 });
 
+app.post("/users", async (req, res) => {
+  const { name, email } = req.body;
+  try {
+    const result = await pool.query(
+      "INSERT INTO mcc_users (name, email) VALUES ($1, $2) RETURNING *", [name, email]
+    );
+    res.status(201).json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
 
+app.post("/recipes", async (req, res) => {
+  const { name, ingredients, author_id, category_id, instructions } = req.body;
+
+  try {
+    const result = await pool.query(
+      "INSERT INTO mcc_recipes (name, ingredients, author_id, category_id, instructions) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+      [name, ingredients, author_id, category_id, instructions]
+    );
+    res.status(201).json(result.rows[0]);
+  } catch (err) {
+
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
 
 
 app.listen(3000, () => {
