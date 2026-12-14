@@ -1,10 +1,30 @@
+require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const app = express();
 app.use(express.json());
+const cors = require("cors");
+app.use(cors());
+const { Pool } = require("pg");
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+});
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.get("/recipes", async (req, res) => {
+  try {
+    const result = await pool.query(
+      " SELECT recipes.id, recipes.name, recipes.ingredients, recipes.instructions, users.name AS author, category.name AS category FROM mcc_recipes AS recipes JOIN mcc_users AS users ON recipes.author_id = users.id JOIN mcc_categories AS category ON recipes.category_id = category.id"
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
 });
 
 app.listen(3000, () => {
