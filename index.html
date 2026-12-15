@@ -9,16 +9,15 @@
 
 <body>
     <h1>MeowCanCook API</h1>
-    <p>API for MeowCanCook</p>
-    <h2>CRUD Endpoints
-        <ul>
-            <li><strong>GET /</strong> — Displays MeowCanCook API page.</li>
-            <li><strong>GET /recipes</strong> — Returns all recipes.</li>
-            <li><strong>GET /recipes/:id</strong> — Returns 1 recipe.</li>
-            <li><strong>POST /recipes</strong> — Creates a recipe using name, ingredients, author_id, category_id and
-                instructions.
-                Example of POST /recipes:
-                <pre><code>
+    <p>CRUD Endpoints
+    <ul>
+        <li><strong>GET /</strong> — Displays MeowCanCook API page.</li>
+        <li><strong>GET /recipes</strong> — Returns all recipes.</li>
+        <li><strong>GET /recipes/:id</strong> — Returns 1 recipe.</li>
+        <li><strong>POST /recipes</strong> — Creates a recipe using name, ingredients, author_id, category_id and
+            instructions.
+            Example of POST /recipes:
+            <pre><code>
                     {
                         "name": "Italian Chopped Salad",
                         "ingredients": "Romaine lettuce, Head of radicchio, Red onion, Celery, Cherry tomatoes, Pickled pepperoncini peppers, Sun-dried tomatoes, Chickpeas, Provolone cheese, Extra virgin olive oil, Red wine vinegar, Dijon mustard, Dried oregano, Honey, Garlic, Ground black pepper, Salt",
@@ -27,11 +26,11 @@
                         "instructions": "1. In a large serving bowl, combine the chopped lettuce, radicchio, onion, celery, cherry tomatoes, peppers, sun-dried tomatoes, chickpeas and cheese (if using). Toss the ingredients together and set aside. 2. To prepare the dressing, combine all of the ingredients in a liquid measuring cup. Whisk until blended. Taste, and add more salt if the dressing doesn’t knock your socks off (I usually add one to two more pinches of salt). 3. If you’ll be serving all of the salad at once, go ahead and drizzle enough dressing in to lightly coat the salad and toss to combine. I prefer to store the salad and dressing separately so I can enjoy salad for a few days. Just whisk the dressing again before drizzling (if the olive oil solidifies a bit in the refrigerator, don’t worry, that’s normal—just let it warm up for about 5 minutes at room temperature or microwave for 10 to 20 seconds)."
                     }
                 </code></pre>
-            </li>
-            <li><strong>PUT /recipes/:id</strong> — Updates existing recipe with name, ingredients, author_id,
-                category_id and instructions.
-                Example of PUT /recipes/9:
-                <pre><code>
+        </li>
+        <li><strong>PUT /recipes/:id</strong> — Updates existing recipe with name, ingredients, author_id,
+            category_id and instructions.
+            Example of PUT /recipes/9:
+            <pre><code>
                     {
                         "name": "Easy Stir Fried Tofu for Vegans",
                         "ingredients": "Vegetable stock, Soy sauce, Brown sugar, Cornstarch, Red pepper flakes, Oil, Firm tofu, Broccoli, Red bell pepper, Carrots, Onion, Garlic, Fresh ginger root",
@@ -40,21 +39,21 @@
                         "instructions": "1. Mix all the sauce ingredients in a small container until well combined. Set aside. 2. Add 1 tablespoon of oil to a wok, a frying pan, or a skillet and when is hot, add the tofu cubes and cook over medium-high heat until all the sides are golden brown. Set aside. 3. Add the remaining tablespoon of oil and when it's hot, add the veggies and sautée over high heat for 2-3 minutes, stirring frequently. 4. Add the tofu and the sauce to the pan, stir and cook for 1-2 more minutes or until the sauce thickens, stirring frequently. 5. Try and add some salt if needed. Serve immediately over noodles or rice, or just by itself."
                     }               
                 </code></pre>
-            </li>
-            <li><strong>DELETE /recipes/:id</strong> — Deletes recipe.</li>
-            <li><strong>GET /users</strong> — Returns all users.</li>
-            <li><strong>POST /users</strong> — Creates 1 user using name and email.
-                Example for POST /users:
-                <pre><code>
+        </li>
+        <li><strong>DELETE /recipes/:id</strong> — Deletes recipe.</li>
+        <li><strong>GET /users</strong> — Returns all users.</li>
+        <li><strong>POST /users</strong> — Creates 1 user using name and email.
+            Example for POST /users:
+            <pre><code>
                     {
                         "name": "Unga Bunga",
                         "email": "ungabunga@caveman.com"
                     }
                 </code></pre>
-            </li>
-            <li><strong>GET /categories</strong> — Returns all categories.</li>
-        </ul>
-    </h2>
+        </li>
+        <li><strong>GET /categories</strong> — Returns all categories.</li>
+    </ul>
+    </p>
 </body>
 
 </html>
