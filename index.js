@@ -110,6 +110,25 @@ app.post("/recipes", async (req, res) => {
   }
 });
 
+app.put("/recipes/:id", async (req, res) => {
+  const { id } = req.params;
+  const { name, ingredients, author_id, category_id, instructions } = req.body;
+  try {
+    const result = await pool.query(
+      "UPDATE mcc_recipes SET name = $1, ingredients = $2, author_id = $3, category_id = $4, instructions = $5 WHERE id = $6 RETURNING *",
+      [name, ingredients, author_id, category_id, instructions, id]
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: "Recipe not found" });
+    }
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+
 
 app.listen(3000, () => {
   console.log("App is listening on port 3000");
