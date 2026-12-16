@@ -10,6 +10,7 @@ const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
 });
+const PORT = process.env.PORT || 3000;
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
@@ -158,6 +159,6 @@ app.delete("/recipes/:id", async (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log("App is listening on port 3000");
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`App is listening on port ${PORT}`);
 });
