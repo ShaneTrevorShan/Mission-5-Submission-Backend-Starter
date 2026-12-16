@@ -1,7 +1,7 @@
 require("dotenv").config();
-const express = require("express");
+let express = require("express");
 const path = require("path");
-const app = express();
+let app = express();
 app.use(express.json());
 const cors = require("cors");
 app.use(cors());
@@ -113,16 +113,26 @@ app.post("/recipes", async (req, res) => {
 app.put("/recipes/:id", async (req, res) => {
   const { id } = req.params;
   const { name, ingredients, author_id, category_id, instructions } = req.body;
+  const recipeId = Number(id);
+  if (!name || !ingredients || !author_id || !category_id || !instructions) {
+    return res.status(400).json({ error: "All fields are required" });
+  }
+  if (!Number.isInteger(recipeId) || recipeId <= 0) {
+    return res.status(400).json({ error: "ID must be a positive integer" });
+  }
   try {
     const result = await pool.query(
       "UPDATE mcc_recipes SET name = $1, ingredients = $2, author_id = $3, category_id = $4, instructions = $5 WHERE id = $6 RETURNING *",
-      [name, ingredients, author_id, category_id, instructions, id]
+      [name, ingredients, author_id, category_id, instructions, recipeId]
     );
     if (result.rows.length === 0) {
       return res.status(404).json({ error: "Recipe not found" });
     }
     res.json(result.rows[0]);
   } catch (err) {
+    if (err.code === "23503") {
+      return res.status(400).json({ error: "author_id or category_id must reference existing records" });
+    }
     console.error(err);
     res.status(500).json({ error: "Something went wrong" });
   }
