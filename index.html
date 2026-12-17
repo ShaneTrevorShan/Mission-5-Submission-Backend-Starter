@@ -5,55 +5,228 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MeowCanCook</title>
+    <style>
+        dt {
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        dd {
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background: lightyellow;
+            color: black;
+            padding: 0.2rem;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: monospace;
+        }
+
+        hr {
+            margin: 2rem 0;
+        }
+
+        span {
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
     <h1>MeowCanCook API</h1>
-    <p>CRUD Endpoints
-    <ul>
-        <li><strong>GET /</strong> — Displays MeowCanCook API page.</li>
-        <li><strong>GET /recipes</strong> — Returns all recipes.</li>
-        <li><strong>GET /recipes/:id</strong> — Returns 1 recipe.</li>
-        <li><strong>POST /recipes</strong> — Creates a recipe using name, ingredients, author_id, category_id and
-            instructions.
-            Example of POST /recipes:
+    <h2>CRUD Endpoints</h2>
+    <dl>
+        <dt><code>GET /</code></dt>
+        <dd>Displays MeowCanCook API page.</dd>
+        <hr>
+        <h3>Recipes</h3>
+        <dt><code>GET /recipes</code></dt>
+        <dd> Returns all recipes with the latest first.</dd>
+        <dd><span>Response</span></dd>
+        <dd>
             <pre><code>
-                  {
-                    "name": "Example recipe",
-                    "ingredients": "Ingredient list",
-                    "author_id": 1,
-                    "category_id": 2,
-                    "instructions": "Recipe steps"                    
+               {
+                    "id": 2,
+                    "name": "Red Wine Braised Lamb Shanks",
+                    "ingredients": "Lamb Shanks, Salt and pepper, Olive oil, Carrots, Celery, Fennel, Red Wine, Whole peeled tomatoes with juice, Condensed chicken broth, Beef broth, Fresh rosemary, Fresh thyme",
+                    "instructions": "1. Season lamb shanks with salt and pepper. 2. Heat oil in a large, heavy pot or Dutch oven over medium-high heat. Working in batches to avoid crowding the pot, cook lamb shanks until brown on all sides, about 8 minutes. Transfer shanks to a plate; set aside. 3. Add carrots, celery, and fennel to the pot and sauté over medium heat until golden brown, about 10 minutes, scraping any brown bits from the bottom of the pan. 4. Stir in wine, tomatoes, chicken broth, beef broth, rosemary, and thyme. 5. Return lamb shanks to the pot, nestling them into the braising liquid. Bring to a boil, then reduce heat to medium-low. Cover and simmer until lamb is tender, about 2 hours. 6. Remove the lid and continue to simmer to allow flavors to concentrate, about 20 minutes. Transfer lamb shanks to a platter; cover with foil to keep warm. Continue boiling sauce until thickened, about 15 minutes. 7. Spoon sauce over lamb shanks before serving.",
+                    "author": "Barkly",
+                    "category": "Omnivore"
+                },
+                {
+                    "id": 1,
+                    "name": "Meow Juicy Baked Salmon",
+                    "ingredients": "Salmon fillet, Fresh parsley, olive oil, lemon juice, Dijon mustard, Fine sea salt, Black pepper, Lemon slice",
+                    "instructions": "1. Preheat oven to 450°F and line a rimmed baking sheet with a silicone liner, parchment, or foil. Arrange salmon fillets on the prepared baking sheet, skin-side-down, 2. In a small bowl, add the marinade ingredients: parsley, oil, lemon juice, Dijon mustard, salt and pepper. Stir to combine. 3. Generously spread the marinade, brushing over the top and sides of the salmon then top each piece with a slice of lemon. 4. Bake uncovered at 450°F for 12-15 min or until just cooked through, flaky, and the salmon reaches an internal temperature of 145˚F at the thickest portion on an instant-read thermometer. Do not over-cook.",
+                    "author": "MiaoMiao",
+                    "category": "Pescatarian"
+                }
+            </code></pre>
+        </dd>
+        <dt><code>GET /recipes/:id</code></dt>
+        <dd> Returns 1 recipe. Example of GET /recipes/4:</dd>
+        <dd><span>Response</span></dd>
+        <dd>
+            <pre><code>
+                {
+                    "id": 4,
+                    "name": "Kick-to Okonomiyaki",
+                    "ingredients": "Green cabbage, Spring onions, Egg, Cream cheese, Almond flour, Dashi powder, Psyllium husks, Bacon, Grated cheese or Haloumi, Butter or Coconut oil, Olive oil, Mayonnaise, Okonomi sauce",
+                    "instructions": "1. Shred cabbage and place into large mixing bowl. Add remaining ingredients. Stir to combine. 2. Heat the oil in a large skillet over medium-high heat. Spoon large patties of mixture into pan, leaving plenty of space to turn them. Cook until crispy and gold then turn and cook the other side. Serve with mayonnaise, Okonomiyaki Sauce and pickled ginger.",
+                    "author": "Sanji",
+                    "category": "Keto"
                 }
                 </code></pre>
-        </li>
-        <li><strong>PUT /recipes/:id</strong> — Updates existing recipe with name, ingredients, author_id,
-            category_id and instructions.
-            Example of PUT /recipes/9:
+        </dd>
+        <dt><code>POST /recipes</code></dt>
+        <dd> Creates a recipe using name, ingredients, author_id, category_id and
+            instructions.
+            Example of POST /recipes:</dd>
+        <dd><span>Request</span></dd>
+        <dd>
             <pre><code>
-                 {
-                    "name": "Example recipe",
-                    "ingredients": "Ingredient list",
-                    "author_id": 3,
-                    "category_id": 4,
-                    "instructions": "Recipe steps"
-                }             
+                {
+                    "name": "TEST FOOD",
+                    "ingredients": "TEST INGREDIENTS",
+                    "author_id": 17,
+                    "category_id": 2,
+                    "instructions": "TEST INSTRUCTIONS"
+                }
+        </code></pre>
+        </dd>
+        <dd><span>Response</span></dd>
+        <dd>
+            <pre><code>
+                {
+                    "id": 14,
+                    "name": "TEST FOOD",
+                    "ingredients": "TEST INGREDIENTS",
+                    "author_id": 17,
+                    "category_id": 2,
+                    "instructions": "TEST INSTRUCTIONS",
+                    "created_at": "2026-12-17T11:12:29.661Z"
+                }
                 </code></pre>
-        </li>
-        <li><strong>DELETE /recipes/:id</strong> — Deletes recipe.</li>
-        <li><strong>GET /users</strong> — Returns all users.</li>
-        <li><strong>POST /users</strong> — Creates 1 user using name and email.
-            Example for POST /users:
+        </dd>
+        <dt><code>PUT /recipes/:id</code></dt>
+        <dd> Updates existing recipe with name, ingredients, author_id,
+            category_id and instructions.
+            Example of PUT /recipes/9:</dd>
+        <dd><span>Request</span></dd>
+        <dd>
+            <pre><code>
+                {
+                    "name": "Easy Stir Fried Tofu for Vegans",
+                    "ingredients": "Vegetable stock, Soy sauce, Brown sugar, Cornstarch, Red pepper flakes, Oil, Firm tofu, Broccoli, Red bell pepper, Carrots, Onion, Garlic, Fresh ginger root",
+                    "author_id": 6,
+                    "category_id": 2,
+                    "instructions": "1. Mix all the sauce ingredients in a small container until well combined. Set aside. 2. Add 1 tablespoon of oil to a wok, a frying pan, or a skillet and when is hot, add the tofu cubes and cook over medium-high heat until all the sides are golden brown. Set aside. 3. Add the remaining tablespoon of oil and when it's hot, add the veggies and sautée over high heat for 2-3 minutes, stirring frequently. 4. Add the tofu and the sauce to the pan, stir and cook for 1-2 more minutes or until the sauce thickens, stirring frequently. 5. Try and add some salt if needed. Serve immediately over noodles or rice, or just by itself."
+                }
+                </code></pre>
+        </dd>
+        <dd><span>Response</span></dd>
+        <dd>
+            <pre><code>
+                {
+                    "id": 9,
+                    "name": "Easy Stir Fried Tofu for Vegans",
+                    "ingredients": "Vegetable stock, Soy sauce, Brown sugar, Cornstarch, Red pepper flakes, Oil, Firm tofu, Broccoli, Red bell pepper, Carrots, Onion, Garlic, Fresh ginger root",
+                    "author_id": 6,
+                    "category_id": 2,
+                    "instructions": "1. Mix all the sauce ingredients in a small container until well combined. Set aside. 2. Add 1 tablespoon of oil to a wok, a frying pan, or a skillet and when is hot, add the tofu cubes and cook over medium-high heat until all the sides are golden brown. Set aside. 3. Add the remaining tablespoon of oil and when it's hot, add the veggies and sautée over high heat for 2-3 minutes, stirring frequently. 4. Add the tofu and the sauce to the pan, stir and cook for 1-2 more minutes or until the sauce thickens, stirring frequently. 5. Try and add some salt if needed. Serve immediately over noodles or rice, or just by itself.",
+                    "created_at": "2026-12-17T08:55:23.317Z"
+                }          
+                </code></pre>
+        </dd>
+        <dt><code>DELETE /recipes/:id</code></dt>
+        <dd> Deletes recipe. Example of DELETE /recipes/14</dd>
+        <dd><span>Response</span></dd>
+        <dd>
+            <pre><code>
+                    "message": "Recipe deleted!",
+                    "recipe": {
+                        "id": 14,
+                        "name": "TEST FOOD",
+                        "ingredients": "TEST INGREDIENTS",
+                        "author_id": 17,
+                        "category_id": 2,
+                        "instructions": "TEST INSTRUCTIONS",
+                        "created_at": "2026-12-17T11:12:29.661Z"
+                    }         
+                </code></pre>
+        </dd>
+        <hr>
+        <h3>Users</h3>
+        <dt><code>GET /users</code></dt>
+        <dd> Returns all users id, name and email. Example of GET /users</dd>
+        <dd><span>Response</span></dd>
+        <dd>
             <pre><code>
                     {
-                        "name": "Unga Bunga",
-                        "email": "ungabunga@caveman.com"
+                        "id": 1,
+                        "name": "DingDong123",
+                        "email": "Ding1Dong2Bell3@christmas.com"
+                    },
+                    {
+                        "id": 2,
+                        "name": "MiaoMiao",
+                        "email": "meow@miaomiaoland.com"
+                    },
+            </code></pre>
+        </dd>
+        <dt><code>POST /users</code></dt>
+        <dd> Creates 1 user using name and email.
+            Example for POST /users:</dd>
+        <dd><span>Request</span></dd>
+        <dd>
+            <pre><code>
+                    {
+                        "name": "test",
+                        "email": "test@test.com"
+                    }
+            </code></pre>
+        </dd>
+        <dd><span>Response</span></dd>
+        <dd>
+            <pre><code>
+                   {
+                        "id": 17,
+                        "name": "test",
+                        "email": "test@test.com"
                     }
                 </code></pre>
-        </li>
-        <li><strong>GET /categories</strong> — Returns all categories.</li>
-    </ul>
-    </p>
+        </dd>
+        <hr>
+        <h3>Categories</h3>
+        <dt><code>GET /categories</code></dt>
+        <dd> Returns all categories.</dd>
+        <dd><span>Response</span></dd>
+        <dd>
+            <pre><code>
+                    {
+                        "id": 1,
+                        "name": "Omnivore"
+                    },
+                    {
+                        "id": 2,
+                        "name": "Vegan"
+                    },
+                    {
+                        "id": 3,
+                        "name": "Vegetarian"
+                    },
+                    {
+                        "id": 4,
+                        "name": "Pescatarian"
+                    }
+                </code></pre>
+        </dd>
+    </dl>
 </body>
 
 </html>
