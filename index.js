@@ -83,8 +83,8 @@ app.post("/users", async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    if (err.code === "23505") {
-      return res.status(409).json({ error: "Email already exists" });
+    if (err.constraint === "mcc_users_name_key" || err.constraint === "mcc_users_email_key") {
+      return res.status(409).json({ error: "Name or email already exists" });
     }
     console.error(err);
     res.status(500).json({ error: "Something went wrong" });
@@ -103,7 +103,7 @@ app.post("/recipes", async (req, res) => {
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    if (err.code === "23503") {
+    if (err.constraint === "mcc_recipes_author_id_fkey" || err.constraint === "mcc_recipes_category_id_fkey") {
       return res.status(400).json({ error: "author_id or category_id must reference existing records" });
     }
     console.error(err);
