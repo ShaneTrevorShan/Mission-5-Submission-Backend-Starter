@@ -31,7 +31,7 @@ app.get("/recipes", async (req, res) => {
 app.get("/recipes/:id", async (req, res) => {
   const { id } = req.params;
   const recipeId = Number(id);
-  if (!Number.isInteger(recipeId) || recipeId <= 0) {
+  if (!Number.isInteger(recipeId) || !isNaN(recipeId)) {
     return res.status(400).json({ error: "ID must be a positive integer" });
   }
   try {
