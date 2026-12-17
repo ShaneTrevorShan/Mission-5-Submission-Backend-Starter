@@ -19,7 +19,7 @@ app.get("/", (req, res) => {
 app.get("/recipes", async (req, res) => {
   try {
     const result = await pool.query(
-      "SELECT recipes.id, recipes.name, recipes.ingredients, recipes.instructions, users.name AS author, category.name AS category FROM mcc_recipes AS recipes JOIN mcc_users AS users ON recipes.author_id = users.id JOIN mcc_categories AS category ON recipes.category_id = category.id"
+      "SELECT recipes.id, recipes.name, recipes.ingredients, recipes.instructions, users.name AS author, category.name AS category FROM mcc_recipes AS recipes JOIN mcc_users AS users ON recipes.author_id = users.id JOIN mcc_categories AS category ON recipes.category_id = category.id ORDER BY recipes.id DESC"
     );
     res.json(result.rows);
   } catch (err) {
@@ -31,7 +31,7 @@ app.get("/recipes", async (req, res) => {
 app.get("/recipes/:id", async (req, res) => {
   const { id } = req.params;
   const recipeId = Number(id);
-  if (!Number.isInteger(recipeId) || !isNaN(recipeId)) {
+  if (!Number.isInteger(recipeId) || isNaN(recipeId)) {
     return res.status(400).json({ error: "ID must be a positive integer" });
   }
   try {
