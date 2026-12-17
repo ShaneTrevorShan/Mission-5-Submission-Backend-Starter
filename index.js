@@ -111,6 +111,21 @@ app.post("/recipes", async (req, res) => {
   }
 });
 
+/*app.post("/login", async (req, res) => {
+  const { name, password } = req.body;
+  try {
+    const result = await pool.query(
+      "SELECT id, name from mcc_users WHERE name = $1 AND password = $2", [name, password]
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: "Invalid username or password" });
+    }
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});*/
+
 app.put("/recipes/:id", async (req, res) => {
   const { id } = req.params;
   const { name, ingredients, author_id, category_id, instructions } = req.body;
