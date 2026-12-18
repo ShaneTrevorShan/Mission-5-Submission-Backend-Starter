@@ -110,6 +110,9 @@ app.post("/recipes", async (req, res) => {
     if (err.constraint === "mcc_recipes_author_id_fkey" || err.constraint === "mcc_recipes_category_id_fkey") {
       return res.status(400).json({ error: "author_id or category_id must reference existing records" });
     }
+    if (err.constraint === "mcc_recipes_name_key") {
+      return res.status(409).json({ error: "Recipe name already exists" });
+    }
     console.error(err);
     res.status(500).json({ error: "Something went wrong" });
   }
