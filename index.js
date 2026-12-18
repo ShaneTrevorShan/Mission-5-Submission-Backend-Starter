@@ -78,14 +78,18 @@ app.post("/users", async (req, res) => {
     return res.status(400).json({ error: "All fields are required" });
   }
   try {
+    const existing = await pool.query(
+      "SELECT name, email FROM mcc_users WHERE name = $1 OR email = $2", [name, email]
+    );
+    if (existing.rows.some((user) => user.name === name || user.email === email)) {
+      return res.status(409).json({ error: "Name or email already exists" });
+    }
+
     const result = await pool.query(
       "INSERT INTO mcc_users (name, email) VALUES ($1, $2) RETURNING *", [name, email]
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    if (err.constraint === "mcc_users_name_key" || err.constraint === "mcc_users_email_key") {
-      return res.status(409).json({ error: "Name or email already exists" });
-    }
     console.error(err);
     res.status(500).json({ error: "Something went wrong" });
   }
